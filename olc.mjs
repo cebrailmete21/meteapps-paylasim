@@ -12,13 +12,13 @@ const cikti = { an: Date.now() }
 try {
   cikti.hesap = await ig(`/${IG_HESAP}?fields=followers_count,media_count`)
   cikti.videolar = (await ig(`/${IG_HESAP}/media?limit=50&fields=id,caption,timestamp,permalink,media_type,like_count,comments_count`)).data
-  for (const v of cikti.videolar) {
-    try {
-      for (const m of (await ig(`/${v.id}/insights?metric=views,reach,saved,shares,ig_reels_avg_watch_time`)).data) v[m.name] = m.values?.[0]?.value
-    } catch (e) { cikti.izlenmeHatasi = e.message; break }
+  const izinler = (await ig('/me/permissions')).data
+  cikti.izlenmeIzni = izinler.some((x) => x.permission === 'instagram_manage_insights' && x.status === 'granted')
+  if (cikti.izlenmeIzni) for (const v of cikti.videolar) {
+    for (const olcu of ['views', 'reach,saved,shares,ig_reels_avg_watch_time']) { // biri verilmezse öbürü yine gelsin
+      try { for (const m of (await ig(`/${v.id}/insights?metric=${olcu}`)).data) v[m.name] = m.values?.[0]?.value } catch (e) { cikti.izlenmeHatasi = e.message }
+    }
   }
-  try { cikti.izinler = (await ig('/me/permissions')).data } catch (e) { cikti.izinler = e.message }
-  try { cikti.kesif = await ig(`/${IG_HESAP}?fields=business_discovery.username(meteapps){media.limit(50){id,view_count,like_count,permalink}}`) } catch (e) { cikti.kesif = e.message }
 } catch (e) { cikti.hata = e.message }
 const iv = randomBytes(12), c = createCipheriv('aes-256-gcm', Buffer.from(SIFRE, 'base64'), iv)
 const gizli = Buffer.concat([iv, c.update(JSON.stringify(cikti)), c.final(), c.getAuthTag()]).toString('base64')
