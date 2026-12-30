@@ -13,6 +13,7 @@ try {
   cikti.hesap = await ig(`/${IG_HESAP}?fields=followers_count,media_count`)
   cikti.videolar = (await ig(`/${IG_HESAP}/media?limit=50&fields=id,caption,timestamp,permalink,media_type,like_count,comments_count`)).data
   const izinler = (await ig('/me/permissions')).data
+  cikti.izinler = izinler.map((x) => `${x.permission}:${x.status}`)
   cikti.izlenmeIzni = izinler.some((x) => x.permission === 'instagram_manage_insights' && x.status === 'granted')
   if (cikti.izlenmeIzni) for (const v of cikti.videolar) {
     for (const olcu of ['views', 'reach,saved,shares,ig_reels_avg_watch_time']) { // biri verilmezse öbürü yine gelsin
