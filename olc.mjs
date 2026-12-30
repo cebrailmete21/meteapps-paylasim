@@ -17,6 +17,8 @@ try {
       for (const m of (await ig(`/${v.id}/insights?metric=views,reach,saved,shares,ig_reels_avg_watch_time`)).data) v[m.name] = m.values?.[0]?.value
     } catch (e) { cikti.izlenmeHatasi = e.message; break }
   }
+  try { cikti.izinler = (await ig('/me/permissions')).data } catch (e) { cikti.izinler = e.message }
+  try { cikti.kesif = await ig(`/${IG_HESAP}?fields=business_discovery.username(meteapps){media.limit(50){id,view_count,like_count,permalink}}`) } catch (e) { cikti.kesif = e.message }
 } catch (e) { cikti.hata = e.message }
 const iv = randomBytes(12), c = createCipheriv('aes-256-gcm', Buffer.from(SIFRE, 'base64'), iv)
 const gizli = Buffer.concat([iv, c.update(JSON.stringify(cikti)), c.final(), c.getAuthTag()]).toString('base64')
