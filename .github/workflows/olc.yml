@@ -1,0 +1,18 @@
+# Bu dosyayı yayın paneli yazar. Instagram rakamlarını okur, sonuç şifrelidir.
+name: olc
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  olc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      IG_TOKEN: ${{ secrets.IG_TOKEN }}
+      IG_HESAP: ${{ secrets.IG_HESAP }}
+      SIFRE: ${{ secrets.SIFRE }}
+    steps:
+      - run: |
+          gh api "repos/$GITHUB_REPOSITORY/contents/olc.mjs" -H "Accept: application/vnd.github.raw" > olc.mjs
+          node olc.mjs
