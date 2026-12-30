@@ -6,7 +6,7 @@ const DEPO = process.env.GITHUB_REPOSITORY
 const GH = process.env.GH_TOKEN
 const IG = process.env.IG_TOKEN
 const GHAPI = process.env.GH_API || 'https://api.github.com'
-const IGAPI = process.env.IG_API || 'https://graph.instagram.com/v27.0'
+const IGAPI = process.env.IG_API || 'https://graph.facebook.com/v27.0'
 const ID = process.env.ID
 const YUKLE = process.env.GH_UPLOAD || 'https://uploads.github.com'
 const EN_GEC = 24 * 3600e3  // bundan çok geciken video paylaşılmaz
@@ -72,9 +72,8 @@ async function ig(yontem, yol, veri) {
   return j
 }
 
-let hesapNo = null
+const hesapNo = process.env.IG_HESAP
 async function hazirla(k) {
-  if (!hesapNo) { const m = await ig('GET', '/me?fields=user_id'); hesapNo = (m.data?.[0] || m).user_id }
   if (k.kap) {
     const { status_code: s } = await ig('GET', `/${k.kap}?fields=status_code`)
     if (s !== 'ERROR' && s !== 'EXPIRED') return s
