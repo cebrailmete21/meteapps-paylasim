@@ -1,0 +1,37 @@
+# Bu dosyayı yayın paneli yazar. Bekleme süresi, videonun adını taşıyan ortamdadır.
+name: paylas
+run-name: ${{ inputs.id }}
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        required: true
+permissions:
+  contents: write
+jobs:
+  paylas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    environment: ${{ inputs.id }}
+    env:
+      ID: ${{ inputs.id }}
+      GH_TOKEN: ${{ github.token }}
+      IG_TOKEN: ${{ secrets.IG_TOKEN }}
+      SIFRE: ${{ secrets.SIFRE }}
+    steps:
+      - run: |
+          gh api "repos/$GITHUB_REPOSITORY/contents/paylas.mjs" -H "Accept: application/vnd.github.raw" > paylas.mjs
+          node paylas.mjs
+  yedek:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    environment: ${{ inputs.id }}-yedek
+    env:
+      ID: ${{ inputs.id }}
+      GH_TOKEN: ${{ github.token }}
+      IG_TOKEN: ${{ secrets.IG_TOKEN }}
+      SIFRE: ${{ secrets.SIFRE }}
+    steps:
+      - run: |
+          gh api "repos/$GITHUB_REPOSITORY/contents/paylas.mjs" -H "Accept: application/vnd.github.raw" > paylas.mjs
+          node paylas.mjs
