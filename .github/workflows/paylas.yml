@@ -17,6 +17,7 @@ jobs:
       ID: ${{ inputs.id }}
       GH_TOKEN: ${{ github.token }}
       IG_TOKEN: ${{ secrets.IG_TOKEN }}
+      IG_HESAP: ${{ secrets.IG_HESAP }}
       SIFRE: ${{ secrets.SIFRE }}
     steps:
       - run: |
@@ -30,6 +31,7 @@ jobs:
       ID: ${{ inputs.id }}
       GH_TOKEN: ${{ github.token }}
       IG_TOKEN: ${{ secrets.IG_TOKEN }}
+      IG_HESAP: ${{ secrets.IG_HESAP }}
       SIFRE: ${{ secrets.SIFRE }}
     steps:
       - run: |
