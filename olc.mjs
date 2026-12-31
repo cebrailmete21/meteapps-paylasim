@@ -16,14 +16,14 @@ try {
   cikti.izinler = izinler.map((x) => `${x.permission}:${x.status}`)
   cikti.izlenmeIzni = izinler.some((x) => x.permission === 'instagram_manage_insights' && x.status === 'granted')
   if (cikti.izlenmeIzni) for (const v of cikti.videolar) {
-    for (const olcu of ['views', 'reach,saved,shares,ig_reels_avg_watch_time', 'reels_skip_rate', 'follows', 'profile_visits']) { // biri verilmezse öbürü yine gelsin
+    for (const olcu of ['views', 'reach,saved,shares,ig_reels_avg_watch_time', 'reels_skip_rate']) { // biri verilmezse öbürü yine gelsin
       try { for (const m of (await ig(`/${v.id}/insights?metric=${olcu}`)).data) v[m.name] = m.values?.[0]?.value } catch (e) { cikti.izlenmeHatasi = e.message; (cikti.olcuHatalari ||= {})[olcu] = e.message }
     }
   }
   // Hesabın son 7 günü: bağlantıya basan, profile bakan.
   const bit = Math.floor(Date.now() / 1000), bas = bit - 7 * 86400
   cikti.hafta = {}
-  if (cikti.izlenmeIzni) for (const olcu of ['profile_links_taps', 'website_clicks', 'profile_views', 'reach', 'follows_and_unfollows'])
+  if (cikti.izlenmeIzni) for (const olcu of ['profile_links_taps', 'website_clicks', 'profile_views', 'reach'])
     try { cikti.hafta[olcu] = (await ig(`/${IG_HESAP}/insights?metric=${olcu}&period=day&metric_type=total_value&since=${bas}&until=${bit}`)).data[0]?.total_value } catch (e) { (cikti.olcuHatalari ||= {})[olcu] = e.message }
 } catch (e) { cikti.hata = e.message }
 const iv = randomBytes(12), c = createCipheriv('aes-256-gcm', Buffer.from(SIFRE, 'base64'), iv)
