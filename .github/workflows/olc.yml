@@ -1,6 +1,9 @@
 # Bu dosyayı yayın paneli yazar. Instagram rakamlarını okur, sonuç şifrelidir.
 name: olc
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7 4 * * *' # her sabah 07.07, bilgisayar kapalıyken de
 permissions:
   contents: write
 jobs:
